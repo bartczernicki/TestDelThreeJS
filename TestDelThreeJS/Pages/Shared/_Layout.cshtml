@@ -1,0 +1,93 @@
+﻿@using Microsoft.AspNetCore.Components
+@{
+    var isModelPerformancePage = string.Equals(ViewContext.RouteData.Values["page"] as string,
+        "/ModelPerformance", StringComparison.OrdinalIgnoreCase);
+    var isSystemOnePage = string.Equals(ViewContext.RouteData.Values["page"] as string,
+        "/SystemOne", StringComparison.OrdinalIgnoreCase);
+    var isClaudeCodePage = string.Equals(ViewContext.RouteData.Values["page"] as string,
+        "/ClaudeCode", StringComparison.OrdinalIgnoreCase);
+    var isDecisionIntelligencePage = string.Equals(ViewContext.RouteData.Values["page"] as string,
+        "/DecisionIntelligence", StringComparison.OrdinalIgnoreCase);
+    var importMap = Context.GetEndpoint()?.Metadata.GetMetadata<ImportMapDefinition>();
+
+    if (ViewData["UseThreeJs"] is true)
+    {
+        var threeImportMap = new ImportMapDefinition(new Dictionary<string, string>
+        {
+            ["three"] = Url.Content("~/lib/three/build/three.module.js"),
+            ["three/addons/"] = Url.Content("~/lib/three/examples/jsm/")
+        }, null, null);
+        importMap = importMap is null
+            ? threeImportMap
+            : ImportMapDefinition.Combine(importMap, threeImportMap);
+    }
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - TestDelThreeJS</title>
+    <script type="importmap" asp-importmap="importMap"></script>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/TestDelThreeJS.styles.css" asp-append-version="true" />
+    @await RenderSectionAsync("Styles", required: false)
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
+            <div class="container">
+                <a class="navbar-brand" asp-area="" asp-page="/Index">TestDelThreeJS</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
+                        aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div id="navbarSupportedContent" class="navbar-collapse collapse d-lg-inline-flex justify-content-between">
+                    <ul class="navbar-nav flex-grow-1">
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-area="" asp-page="/Index">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-dark @(isModelPerformancePage ? "active" : null)" asp-area="" asp-page="/ModelPerformance"
+                               aria-current="@(isModelPerformancePage ? "page" : null)">Model Performance</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-dark @(isSystemOnePage ? "active" : null)" asp-area="" asp-page="/SystemOne"
+                               aria-current="@(isSystemOnePage ? "page" : null)">SystemOne Decisions</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-dark @(isClaudeCodePage ? "active" : null)" asp-area="" asp-page="/ClaudeCode"
+                               aria-current="@(isClaudeCodePage ? "page" : null)">Claude Code</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-dark @(isDecisionIntelligencePage ? "active" : null)" asp-area="" asp-page="/DecisionIntelligence"
+                               aria-current="@(isDecisionIntelligencePage ? "page" : null)">Decision Intelligence</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-area="" asp-page="/Privacy">Privacy</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+    <div class="container">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="border-top footer text-muted">
+        <div class="container">
+            &copy; 2026 - TestDelThreeJS - <a asp-area="" asp-page="/Privacy">Privacy</a>
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

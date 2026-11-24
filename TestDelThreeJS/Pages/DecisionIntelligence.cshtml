@@ -1,0 +1,86 @@
+@page
+@model DecisionIntelligenceModel
+@{
+    ViewData["Title"] = "Decision Intelligence Framework";
+    ViewData["UseThreeJs"] = true;
+}
+
+<section class="decision-intelligence-page" id="decision-intelligence-player" aria-labelledby="decision-intelligence-title">
+    <header class="framework-header">
+        <div>
+            <p class="eyebrow">Decision Intelligence with AI · Chapter 1A</p>
+            <h1 id="decision-intelligence-title">Decision Intelligence<br /><span>Framework</span></h1>
+            <p class="framework-description">A repeatable process for important choices. Explore five connected stages, with human judgment at the center.</p>
+        </div>
+        <div class="framework-specs" aria-label="Animation format"><span>30 seconds · Silent</span><span>1920 × 1080 · 60 fps</span></div>
+    </header>
+
+    <div class="player-shell" id="decision-intelligence-shell">
+        <div class="player-topline"><span>Five stages. A continuing process.</span><span id="decision-intelligence-chapter">Introduction</span></div>
+        <div class="player-viewport">
+            <canvas id="decision-intelligence-canvas" width="1920" height="1080" tabindex="0" role="img" aria-label="Decision Intelligence Framework, a thirty-second animated introduction. Play begins the story. Space toggles playback, arrow keys seek, and Home and End jump to the beginning and end." aria-describedby="decision-intelligence-outline"></canvas>
+            <a class="frame-website-link" id="decision-intelligence-website" data-frame-link data-frame-x="660" data-frame-y="976" data-frame-width="600" data-frame-height="48" href="https://www.DecisionIntelligenceBook.ai" target="_blank" rel="noopener noreferrer" aria-label="Visit www.DecisionIntelligenceBook.ai (opens in a new tab)"><span class="visually-hidden">www.DecisionIntelligenceBook.ai</span></a>
+            <p class="player-status" id="decision-intelligence-status" role="status">Preparing the framework…</p>
+        </div>
+        <div class="player-controls" role="group" aria-label="Animation playback">
+            <div class="transport-controls"><button class="play-button" type="button" id="decision-intelligence-play" disabled aria-label="Play animation">Play</button><button class="secondary-button" type="button" id="decision-intelligence-replay" disabled>Replay</button></div>
+            <div class="timeline-control">
+                <label class="visually-hidden" for="decision-intelligence-scrub">Animation position</label>
+                <input type="range" id="decision-intelligence-scrub" min="0" max="30" step="0.0166666667" value="0" aria-valuetext="0 of 30 seconds, Introduction" disabled />
+                <output id="decision-intelligence-time" for="decision-intelligence-scrub" aria-live="off">0.0 / 30.0s</output>
+            </div>
+            <button class="secondary-button fullscreen-button" type="button" id="decision-intelligence-fullscreen" disabled>Fullscreen</button>
+        </div>
+    </div>
+    <p class="control-status" id="decision-intelligence-control-status" role="status" aria-live="polite"></p>
+
+    <nav class="chapter-navigation" aria-label="Jump to a framework stage">
+        <button type="button" data-chapter-id="intro" aria-current="step" disabled><span>Introduction</span><small>00:00</small></button>
+        <button type="button" data-chapter-id="framing" disabled><span>Framing</span><small>00:03</small></button>
+        <button type="button" data-chapter-id="intelligence" disabled><span>Intelligence</span><small>00:07</small></button>
+        <button type="button" data-chapter-id="execution" disabled><span>Execution</span><small>00:11</small></button>
+        <button type="button" data-chapter-id="communication" disabled><span>Communication</span><small>00:15</small></button>
+        <button type="button" data-chapter-id="assurance" disabled><span>Assurance</span><small>00:19</small></button>
+        <button type="button" data-chapter-id="closing" disabled><span>The full picture</span><small>00:25</small></button>
+    </nav>
+
+    <div class="source-attribution"><span>Based on Chapter 1A of <em>Decision Intelligence with AI</em> by Bart Czernicki.</span><a href="@Model.SourceUrl" target="_blank" rel="noopener noreferrer">Read Chapter 1A</a></div>
+
+    <details class="frame-review">
+        <summary>Review still frames</summary>
+        <div class="review-content">
+            <p>Pause at a composed moment to inspect the framework or save a full-resolution PNG.</p>
+            <div class="review-actions" role="group" aria-label="Still frame review">
+                <button type="button" data-review-time="1.5" disabled>Introduction · 1.5s</button>
+                <button type="button" data-review-time="5" disabled>Framing · 5s</button>
+                <button type="button" data-review-time="9" disabled>Intelligence · 9s</button>
+                <button type="button" data-review-time="13" disabled>Execution · 13s</button>
+                <button type="button" data-review-time="17" disabled>Communication · 17s</button>
+                <button type="button" data-review-time="22" disabled>Assurance · 22s</button>
+                <button type="button" data-review-time="28" disabled>The full picture · 28s</button>
+                <button class="save-frame-button" type="button" id="decision-intelligence-save-frame" disabled>Save current frame</button>
+            </div>
+        </div>
+    </details>
+
+    <section class="framework-outline" id="decision-intelligence-outline" aria-labelledby="framework-outline-title">
+        <header class="outline-heading"><p class="eyebrow">The framework, in brief</p><h2 id="framework-outline-title">Improve the process. Improve the odds.</h2></header>
+        <ol>
+            @foreach (var stage in Model.Stages)
+            {
+                <li><h3>@stage.Title</h3><p>@stage.Caption</p><span class="ai-support"><span>AI support</span> @stage.AiSupport</span></li>
+            }
+        </ol>
+        <div class="assurance-note"><h3>Assurance runs throughout.</h3><p>Before action, check decision readiness. During action, verify execution integrity. Afterward, validate outcomes and learn. Match the strength of review to the stakes.</p></div>
+        <p class="judgment-note">AI can assist where useful. People retain judgment, and evidence and feedback help refine the next decision.</p>
+    </section>
+    <noscript><p class="fallback-note">JavaScript is disabled. The outline above explains the complete framework and links to the original chapter.</p></noscript>
+</section>
+
+@section Styles {
+    <style>html { font-size: 16px; }</style>
+}
+@section Scripts {
+    <script type="application/json" id="decision-intelligence-content">@Json.Serialize(Model.Stages)</script>
+    <script type="module" src="~/js/decision-intelligence.js" asp-append-version="true"></script>
+}

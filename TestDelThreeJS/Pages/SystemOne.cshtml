@@ -1,0 +1,122 @@
+@page
+@using System.Globalization
+@model SystemOneModel
+@{
+    ViewData["Title"] = "SystemOne Decisions";
+    ViewData["UseThreeJs"] = true;
+    var first = Model.Modes[0];
+}
+
+<section id="systemone" class="systemone" data-mode="choice" aria-labelledby="systemone-title">
+    <header class="systemone-hero">
+        <div>
+            <p class="eyebrow"><span class="brand-mark" aria-hidden="true"></span> SystemOne · Decision models</p>
+            <h1 id="systemone-title">Three ways to decide.<br /><span>Uncertainty included.</span></h1>
+            <p class="hero-copy">Choose a category, estimate a condition, or apply a rubric. Explore the features that turn a model's judgment into a result your application can use.</p>
+        </div>
+        <div class="source-stamp">
+            <span>Based on the source</span>
+            <a href="@Model.RepositoryUrl" target="_blank" rel="noopener noreferrer">SystemOneDecisionsConsole</a>
+            <a class="commit-link" href="@Model.SourceCommitUrl" target="_blank" rel="noopener noreferrer">Snapshot @Model.SourceCommit[..7]</a>
+        </div>
+    </header>
+
+    <div class="decision-flow" role="group" aria-label="How a decision model fits into an application">
+        <div><span class="flow-label">Situation</span><p>Describe the facts</p></div>
+        <div><span class="flow-label">Question + criteria</span><p>Define the judgment</p></div>
+        <div class="flow-emphasis"><span class="flow-label">Typed result</span><p>Keep the uncertainty</p></div>
+        <div><span class="flow-label">Application rule</span><p>Choose the next action</p></div>
+    </div>
+
+    <section class="decision-lab" aria-labelledby="lab-title">
+        <header class="lab-header">
+            <div><p class="eyebrow">Explore the outputs</p><h2 id="lab-title">Different questions. Clear contracts.</h2></div>
+            <span class="example-badge">Illustrative examples</span>
+        </header>
+        <div class="mode-picker" role="group" aria-label="Select a decision type">
+            @foreach (var mode in Model.Modes)
+            {
+                <button type="button" data-decision-mode="@mode.Id" aria-pressed="@(mode.Id == first.Id ? "true" : "false")">
+                    <span class="mode-name">@mode.Title</span><span class="mode-subtitle">@mode.Subtitle</span>
+                </button>
+            }
+        </div>
+        <div class="lab-body">
+            <div class="probability-view">
+                <div class="view-caption"><span>Outcome probabilities</span><span>0–100% · shared scale</span></div>
+                <div class="decision-stage" id="decision-stage">
+                    <canvas id="decision-canvas" tabindex="0" role="img" aria-label="Interactive three-dimensional probability distribution. Drag to rotate; scroll, pinch, or use plus and minus to zoom. Arrow keys rotate and Home resets. The same probabilities are written below." aria-describedby="decision-help"></canvas>
+                    <div class="decision-labels" id="decision-labels" aria-hidden="true"></div>
+                    <p class="decision-status" id="decision-status" role="status">Loading the probability view. The examples and feature comparison are also available below.</p>
+                </div>
+                <div class="view-controls"><p id="decision-help">Drag to rotate · Scroll or pinch to zoom</p><button type="button" id="decision-reset" disabled>Reset view</button></div>
+                <div class="distribution-heading"><span>The full distribution</span><span>Total <strong id="decision-probability-total">100%</strong></span></div>
+                <div class="probability-list" id="decision-distribution" aria-label="Illustrative outcome probabilities">
+                    @foreach (var outcome in first.Outcomes)
+                    {
+                        <div class="distribution-item">
+                            <div class="distribution-topline"><span>@outcome.Label</span><span>@outcome.Probability.ToString("0%", CultureInfo.InvariantCulture)</span></div>
+                            <div class="distribution-track" aria-hidden="true"><div class="distribution-fill" style="width: @((outcome.Probability * 100).ToString("0", CultureInfo.InvariantCulture))%"></div></div>
+                        </div>
+                    }
+                </div>
+            </div>
+            <aside class="decision-detail" id="decision-detail" data-mode="choice" aria-labelledby="decision-title">
+                <p class="detail-eyebrow">Inside the example</p>
+                <h3 id="decision-title">@first.Title</h3>
+                <p class="detail-subtitle" id="decision-subtitle">@first.Subtitle</p>
+                <dl class="example-context">
+                    <div><dt>Input</dt><dd id="decision-input">@first.ExampleInput</dd></div>
+                    <div><dt>Question</dt><dd id="decision-question">@first.Question</dd></div>
+                </dl>
+                <div class="result-card"><span id="decision-result-label">@first.ResultLabel</span><strong id="decision-result">@first.ResultValue</strong></div>
+                <p class="result-explanation" id="decision-explanation">@first.Explanation</p>
+                <p class="confidence-note" id="decision-confidence">Separate confidence is returned alongside the distribution.</p>
+                <a class="example-source" id="decision-source" href="@first.SourceUrl" target="_blank" rel="noopener noreferrer">View the source example</a>
+            </aside>
+        </div>
+        <footer class="lab-footer"><span>Illustrative probabilities from the repository diagrams.</span><span>These are examples, not measured model responses.</span></footer>
+    </section>
+    <p class="visually-hidden" id="decision-announcement" role="status" aria-live="polite" aria-atomic="true"></p>
+    <noscript><p class="fallback-note">JavaScript is disabled. All three decision types, their example distributions, and source links are compared below.</p></noscript>
+
+    <section class="feature-section" aria-labelledby="feature-title">
+        <header class="section-heading"><div><p class="eyebrow">Side by side</p><h2 id="feature-title">Choose the contract that fits.</h2></div><p>Compare what each decision type means and returns.</p></header>
+        <div class="feature-scroll" role="region" aria-label="Decision type feature comparison; scroll horizontally on small screens" tabindex="0">
+            <table class="feature-table" id="decision-feature-table">
+                <caption class="visually-hidden">Comparison of SystemOne Choice, Yes/No, and Score decision types, based on the linked repository snapshot.</caption>
+                <thead><tr><th scope="col">Feature</th>@foreach (var mode in Model.Modes){<th scope="col" data-type="@mode.Id">@mode.Title<span>@mode.Subtitle</span></th>}</tr></thead>
+                <tbody>
+                    <tr><th scope="row">Purpose</th>@foreach(var mode in Model.Modes){<td>@mode.Description</td>}</tr>
+                    <tr><th scope="row">Example result</th>@foreach(var mode in Model.Modes){<td><strong class="table-result">@mode.ResultValue</strong><span class="table-secondary">@mode.ResultLabel</span></td>}</tr>
+                    <tr><th scope="row">Example distribution</th>@foreach(var mode in Model.Modes){<td>@foreach(var outcome in mode.Outcomes){<span class="table-outcome">@outcome.Label <strong>@outcome.Probability.ToString("0%", CultureInfo.InvariantCulture)</strong></span>}</td>}</tr>
+                    <tr><th scope="row">Separate confidence</th>@foreach(var mode in Model.Modes){<td>@(mode.HasConfidence ? "Returned separately from outcome probabilities" : "Not returned; the result is P(Yes)")</td>}</tr>
+                    <tr><th scope="row">How to interpret it</th><td>A category and the probabilities of the alternatives.</td><td>P(No) = 1 − P(Yes). A probability needs an application rule to become an action.</td><td>A probability-weighted mean of zero-based level indices. It can fall between levels.</td></tr>
+                    <tr><th scope="row">SystemOne definition</th>@foreach(var mode in Model.Modes){<td><code>@mode.SystemOneShape</code></td>}</tr>
+                    <tr><th scope="row">Decisions API equivalent</th>@foreach(var mode in Model.Modes){<td><code>@mode.DecisionsShape</code></td>}</tr>
+                    <tr><th scope="row">Useful for</th>@foreach(var mode in Model.Modes){<td>@mode.BestFor</td>}</tr>
+                    <tr><th scope="row">Repository example</th>@foreach(var mode in Model.Modes){<td><a href="@mode.SourceUrl" target="_blank" rel="noopener noreferrer">@mode.Title documentation</a></td>}</tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section class="beyond-section" aria-labelledby="beyond-title">
+        <header class="section-heading"><div><p class="eyebrow">From an output to a workflow</p><h2 id="beyond-title">What the repository builds on top.</h2></div></header>
+        <div class="capability-grid">
+            <article><span class="capability-label">Evidence</span><h3>Update a forecast</h3><p>The shipment example compares arrival distributions as new evidence arrives, including changes in entropy and confidence.</p><a href="@(Model.RepositoryUrl + "/blob/" + Model.SourceCommit + "/SystemOneDecisionsConsole/DecisionExampleRunner.EvidenceStages.cs")" target="_blank" rel="noopener noreferrer">Evidence updates source</a></article>
+            <article><span class="capability-label">Measurement</span><h3>Check calibration</h3><p>The customer example compares predictions with recorded outcomes using Brier score and expected calibration error.</p><a href="@(Model.RepositoryUrl + "/blob/" + Model.SourceCommit + "/SystemOneDecisionsConsole/DecisionExampleRunner.BinaryEvaluation.cs")" target="_blank" rel="noopener noreferrer">Evaluation source</a></article>
+            <article><span class="capability-label">Policy</span><h3>Apply explicit rules</h3><p>The claims examples combine probabilities, confidence, and policy checks to simulate routing or human review.</p><a href="@(Model.RepositoryUrl + "/blob/" + Model.SourceCommit + "/SystemOneDecisionsConsole/DecisionExampleRunner.Claims.cs")" target="_blank" rel="noopener noreferrer">Policy source</a></article>
+        </div>
+        <div class="platform-note"><div><h3>Local or hosted, with the matching API.</h3><p>The console supports Decision-1.1 through SystemOne on Microsoft Foundry, GPT-6-Luna through the Decisions API, and local decision models through LM Studio.</p></div><a href="@(Model.SourceUrl + "#basic-decision-examples")" target="_blank" rel="noopener noreferrer">Compare provider support</a></div>
+        <p class="source-note">This infographic explains the repository's examples. Probability and confidence are separate outputs; calibration must be evaluated against outcomes. <a href="@Model.SourceUrl" target="_blank" rel="noopener noreferrer">Read the full source</a>.</p>
+    </section>
+</section>
+
+@section Styles {
+    <style>html { font-size: 16px; }</style>
+}
+@section Scripts {
+    <script type="application/json" id="systemone-data">@Json.Serialize(Model.Modes)</script>
+    <script type="module" src="~/js/systemone.js" asp-append-version="true"></script>
+}

@@ -1,0 +1,83 @@
+@page
+@{
+    ViewData["Title"] = "From idea to app with Claude Code";
+    ViewData["UseThreeJs"] = true;
+}
+
+<section class="claude-code-page" id="claude-code-player" aria-labelledby="claude-code-title">
+    <header class="explainer-header">
+        <div>
+            <p class="eyebrow"><span aria-hidden="true"></span> Idea → App</p>
+            <h1 id="claude-code-title">From idea to app<br /><span>with Claude Code</span></h1>
+            <p class="explainer-description">A simple prompt becomes a plan, a build, and a finished habit tracker. Follow the journey in one conversation.</p>
+        </div>
+        <div class="explainer-specs" aria-label="Animation format">
+            <span>15 seconds <i aria-hidden="true">·</i> Silent</span>
+            <span>1920 × 1080 <i aria-hidden="true">·</i> 60 fps</span>
+        </div>
+    </header>
+
+    <div class="player-shell" id="claude-code-shell">
+        <div class="player-topline"><span>One conversation. Four steps.</span><span id="claude-code-chapter">Describe it</span></div>
+        <div class="player-viewport">
+            <canvas id="claude-code-canvas" width="1920" height="1080" tabindex="0" role="img" aria-label="From idea to app with Claude Code, a fifteen-second animated story. Use Play to begin. Space toggles playback, arrow keys seek, and Home and End jump to the beginning and end." aria-describedby="claude-code-outline"></canvas>
+            <p class="player-status" id="claude-code-status" role="status">Preparing the story…</p>
+        </div>
+        <div class="player-controls" role="group" aria-label="Animation playback">
+            <div class="transport-controls">
+                <button class="play-button" type="button" id="claude-code-play" disabled aria-label="Play animation">Play</button>
+                <button class="secondary-button" type="button" id="claude-code-replay" disabled>Replay</button>
+            </div>
+            <div class="timeline-control">
+                <label class="visually-hidden" for="claude-code-scrub">Animation position</label>
+                <input type="range" id="claude-code-scrub" min="0" max="15" step="0.0166666667" value="0" aria-valuetext="0 of 15 seconds, Describe it" disabled />
+                <output id="claude-code-time" for="claude-code-scrub" aria-live="off">0.0 / 15.0s</output>
+            </div>
+            <button class="secondary-button fullscreen-button" type="button" id="claude-code-fullscreen" disabled>Fullscreen</button>
+        </div>
+    </div>
+    <p class="control-status" id="claude-code-control-status" role="status" aria-live="polite"></p>
+
+    <nav class="chapter-navigation" aria-label="Jump to a scene">
+        <button type="button" data-chapter-id="describe" aria-current="step" disabled><span>Describe it</span><small>00:00</small></button>
+        <button type="button" data-chapter-id="plan" disabled><span>Plan it</span><small>00:03</small></button>
+        <button type="button" data-chapter-id="build" disabled><span>Build it</span><small>00:06</small></button>
+        <button type="button" data-chapter-id="ship" disabled><span>Ship it</span><small>00:10</small></button>
+        <button type="button" data-chapter-id="reveal" disabled><span>Reveal</span><small>00:12.5</small></button>
+    </nav>
+
+    <details class="frame-review">
+        <summary>Review still frames</summary>
+        <div class="review-content">
+            <p>Pause at a composed moment, inspect the details, or save the current frame.</p>
+            <div class="review-actions" role="group" aria-label="Still frame review">
+                <button type="button" data-review-time="0.8" disabled>Describe · 0.8s</button>
+                <button type="button" data-review-time="2.5" disabled>Reply · 2.5s</button>
+                <button type="button" data-review-time="4.8" disabled>Plan · 4.8s</button>
+                <button type="button" data-review-time="8.9" disabled>Build · 8.9s</button>
+                <button type="button" data-review-time="11.8" disabled>Ship · 11.8s</button>
+                <button type="button" data-review-time="14.4" disabled>Reveal · 14.4s</button>
+                <button class="save-frame-button" type="button" id="claude-code-save-frame" disabled>Save current frame</button>
+            </div>
+        </div>
+    </details>
+
+    <section class="story-outline" id="claude-code-outline" aria-labelledby="outline-title">
+        <div class="outline-heading"><p class="eyebrow">The story</p><h2 id="outline-title">From a thought to something you can use.</h2></div>
+        <ol>
+            <li><h3>Describe it</h3><p>“Build me a habit tracker with streaks.” A message starts the conversation.</p></li>
+            <li><h3>Plan it</h3><p>Five clear tasks organize the work, from the app shell to the weekly chart.</p></li>
+            <li><h3>Build it</h3><p>A React component takes shape alongside the files and passing tests.</p></li>
+            <li><h3>Ship it</h3><p>Habits, checkmarks, and a twelve-day streak come together in the finished app.</p></li>
+            <li><h3>One conversation</h3><p>The whole journey comes into view: Idea → App. Built with Claude Code.</p></li>
+        </ol>
+    </section>
+    <noscript><p class="fallback-note">JavaScript is disabled. The scene outline above describes the complete animation.</p></noscript>
+</section>
+
+@section Styles {
+    <style>html { font-size: 16px; }</style>
+}
+@section Scripts {
+    <script type="module" src="~/js/claude-code.js" asp-append-version="true"></script>
+}
